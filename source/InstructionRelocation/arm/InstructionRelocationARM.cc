@@ -98,11 +98,13 @@ uint32_t arm_shift_c(uint32_t val, uint32_t shift_type, uint32_t shift_count, ui
         return val;
     uint32_t r_val;
     uint32_t carry = carry_in;
+    uint64_t temp;
     switch (shift_type) {
         case arm_shift_lsl:
             r_val = val;
-            r_val = r_val << shift_count;
-            carry = (r_val >> 32) & 0x1;
+            temp = (uint64_t)r_val << shift_count;
+            r_val = (uint32_t)temp;
+            carry = (temp >> 32) & 0x1;
             val = r_val;
             break;
         case arm_shift_lsr:
